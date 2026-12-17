@@ -19,7 +19,7 @@ const leaders = allLeaders.sort((a, b) => a.data.order - b.data.order)
   <div class="container mx-auto px-4 py-16">
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
       {leaders.map((leader) => (
-        <a href={`/en/leaders/${leader.slug}`} class="group">
+        <a href={`/en/leaders/${leader.id}`} class="group">
           <div class="bg-white dark:bg-gray-900 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-all">
             <div class="aspect-square relative overflow-hidden bg-gray-100 dark:bg-gray-800">
               {leader.data.image ? (

@@ -29,7 +29,7 @@ const archivedProjects = allProjects
         <h2 class="text-3xl font-bold mb-8">진행중인 프로젝트</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
-            <a href={`/projects/${project.slug}`} class="group">
+            <a href={`/projects/${project.id}`} class="group">
               <article class="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg transition-shadow h-full">
                 {project.data.image && (
                   <div class="aspect-video relative overflow-hidden bg-gray-100 dark:bg-gray-800">
@@ -70,7 +70,7 @@ const archivedProjects = allProjects
         <h2 class="text-3xl font-bold mb-8">완료된 프로젝트</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {archivedProjects.map((project) => (
-            <a href={`/projects/${project.slug}`} class="group">
+            <a href={`/projects/${project.id}`} class="group">
               <article class="bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 opacity-75 hover:opacity-100 transition-opacity">
                 <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">
                   {project.data.title}

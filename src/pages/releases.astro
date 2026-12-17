@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import { getCollection } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 
 const releases = await getCollection('releases', ({ data }) => data.locale === 'ko')
 // 버전 역순 정렬 (최신 먼저, 같은 날짜면 버전 번호로 정렬)
@@ -24,7 +24,7 @@ releases.sort((a, b) => {
   <div class="container mx-auto px-4 py-12">
     <div class="max-w-3xl mx-auto">
       {releases.map(async (release) => {
-        const { Content } = await release.render()
+        const { Content } = await render(release)
         return (
           <article class="mb-12 pb-12 border-b border-gray-200 dark:border-gray-700 last:border-0">
             <div class="flex items-center gap-4 mb-4">

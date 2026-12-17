@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import BlogSearch from '@/components/BlogSearch'
 import BlogTabs from '@/components/blog/BlogTabs.astro'
@@ -13,12 +13,12 @@ const posts = allPosts
 const postsData = await Promise.all(
   posts.map(async (post) => {
     // Render the post to get the content
-    const { Content } = await post.render()
+    const { Content } = await render(post)
     // Extract plain text from body for search
     const plainTextContent = post.body || ''
 
     return {
-      slug: post.slug,
+      slug: post.id,
       title: post.data.title,
       date: post.data.date.toISOString(),
       description: post.data.description,
