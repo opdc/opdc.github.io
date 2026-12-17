@@ -1,20 +1,20 @@
 ---
-import { getCollection } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { toEnSlug } from '@/lib/i18n'
 
 export async function getStaticPaths() {
   const leaders = await getCollection('leaders', ({ data }) => data.locale === 'ko')
   return leaders.map((leader) => ({
-    params: { slug: leader.slug },
+    params: { slug: leader.id },
     props: { leader },
   }))
 }
 
 const { leader } = Astro.props
-const { Content } = await leader.render()
+const { Content } = await render(leader)
 
-const langSwitchHref = `/en/leaders/${toEnSlug(leader.slug)}/`
+const langSwitchHref = `/en/leaders/${toEnSlug(leader.id)}/`
 ---
 
 <BaseLayout title={leader.data.name} description={`${leader.data.name} - ${leader.data.role}`} langSwitchHref={langSwitchHref}>

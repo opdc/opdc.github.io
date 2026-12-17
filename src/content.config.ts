@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { z } from 'astro/zod'
+import { glob } from 'astro/loaders'
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -14,7 +16,7 @@ const blog = defineCollection({
 })
 
 const leaders = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/leaders' }),
   schema: z.object({
     name: z.string(),
     role: z.string(),
@@ -28,7 +30,7 @@ const leaders = defineCollection({
 })
 
 const projects = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -41,7 +43,7 @@ const projects = defineCollection({
 })
 
 const releases = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/releases' }),
   schema: z.object({
     version: z.string(),
     date: z.coerce.date(),
@@ -51,7 +53,7 @@ const releases = defineCollection({
 })
 
 const videos = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/videos' }),
   schema: z.object({
     title: z.string(),
     videoId: z.string(), // 영상 ID 또는 재생목록 ID

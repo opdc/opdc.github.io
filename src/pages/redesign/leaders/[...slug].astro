@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 import RedesignLayout from '@/redesign/RedesignLayout.astro'
 import '@/redesign/redesign.css'
 import '@/redesign/detail-v3.css'
-export async function getStaticPaths(){const leaders=(await getCollection('leaders',({data})=>data.locale==='ko')).sort((a,b)=>a.data.order-b.data.order);return leaders.map((leader,index)=>({params:{slug:leader.slug},props:{leader,prev:leaders[(index-1+leaders.length)%leaders.length],next:leaders[(index+1)%leaders.length]}}))}
+export async function getStaticPaths(){const leaders=(await getCollection('leaders',({data})=>data.locale==='ko')).sort((a,b)=>a.data.order-b.data.order);return leaders.map((leader,index)=>({params:{slug:leader.id},props:{leader,prev:leaders[(index-1+leaders.length)%leaders.length],next:leaders[(index+1)%leaders.length]}}))}
 const {leader,prev,next}=Astro.props
-const {Content}=await leader.render()
+const {Content}=await render(leader)
 ---
 <RedesignLayout title={`${leader.data.name} | OPDC`} description={`${leader.data.name} — ${leader.data.role}`} image={leader.data.image || '/img/about/opdc_img.webp'}>
   <section class="figma-section detail-v3">
@@ -16,7 +16,7 @@ const {Content}=await leader.render()
         <aside class="detail-v3-aside"><div class="detail-v3-aside-media"><img src={leader.data.image || '/img/about/opdc_img.webp'} alt={`${leader.data.name} 프로필 사진`}/></div><div><p class="detail-v3-aside-label">ROLE / COMMUNITY</p><strong>{leader.data.role}</strong><div class="detail-v3-meta-list"><div class="detail-v3-meta-row"><span>Community</span><span>OPDC</span></div><div class="detail-v3-meta-row"><span>Profile</span><span>Leader</span></div></div></div></aside>
       </div>
       <div class="detail-v3-main"><div class="detail-v3-content"><article class="rd-content"><Content/></article></div><aside class="detail-v3-toc" aria-label="People detail navigation"><b>EXPLORE</b><a href="/redesign/leaders/">전체 People</a><a href="/redesign/community/">Community</a><a href="/redesign/projects/">Projects</a></aside></div>
-      <nav class="detail-v3-footer-nav" aria-label="다른 리더 탐색"><a href={`/redesign/leaders/${prev.slug}/`}>← {prev.data.name}</a><a href={`/redesign/leaders/${next.slug}/`}>{next.data.name} →</a></nav>
+      <nav class="detail-v3-footer-nav" aria-label="다른 리더 탐색"><a href={`/redesign/leaders/${prev.id}/`}>← {prev.data.name}</a><a href={`/redesign/leaders/${next.id}/`}>{next.data.name} →</a></nav>
     </div>
   </section>
 </RedesignLayout>

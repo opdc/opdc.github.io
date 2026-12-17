@@ -9,7 +9,7 @@ const videos = allVideos.sort((a, b) => b.data.date.getTime() - a.data.date.getT
 
 // Transform videos for the React component
 const videosData = videos.map(v => ({
-  slug: v.slug,
+  slug: v.id,
   title: v.data.title,
   videoId: v.data.videoId,
   date: v.data.date.toISOString(),

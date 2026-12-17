@@ -85,7 +85,7 @@ type NewsItem = {
 const combinedNews: NewsItem[] = [
   ...posts.map(p => ({
     type: 'post' as const,
-    slug: p.slug,
+    slug: p.id,
     title: p.data.title,
     date: p.data.date,
     description: p.data.description,
@@ -93,7 +93,7 @@ const combinedNews: NewsItem[] = [
   })),
   ...videos.map(v => ({
     type: 'video' as const,
-    slug: v.slug,
+    slug: v.id,
     title: v.data.title,
     date: v.data.date,
     description: v.data.description,
@@ -137,7 +137,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 const shuffledLeaders = shuffleArray(allLeaders)
 
 const leadersData = shuffledLeaders.map(leader => ({
-  slug: leader.slug,
+  slug: leader.id,
   name: leader.data.name,
   role: leader.data.role,
   image: leader.data.image || '',
